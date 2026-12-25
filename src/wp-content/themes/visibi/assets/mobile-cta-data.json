@@ -198,7 +198,7 @@
     "sub": "Specialist review · Reply in 48h"
   },
   "guard": {
-    "href": "https://guard.govisibi.ai/signup",
+    "href": "/contact/#form",
     "label": "Free trial →",
     "title": "VISIBI Guard — store health monitor",
     "sub": "7-day free trial · From £49/mo"
@@ -336,7 +336,7 @@
     "sub": "Senior developers · Reply in 24h"
   },
   "radar": {
-    "href": "https://radar.govisibi.ai/signup",
+    "href": "https://app.govisibi.ai/signup",
     "label": "Free trial →",
     "title": "VISIBI Radar — AI visibility tracker",
     "sub": "7-day free trial · From £29/mo"

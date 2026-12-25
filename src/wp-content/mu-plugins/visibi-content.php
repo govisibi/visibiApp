@@ -19,6 +19,8 @@ add_filter( 'the_content', function ( $content ) {
     $content = preg_replace_callback( '/\b(href|action)="\/(?!\/)([^"#]*)"/', function ( $match ) {
         return $match[1] . '="' . esc_url( home_url( '/' . $match[2] ) ) . '"';
     }, $content );
+    // Guard is not open yet and its subdomain has no DNS record. Remove this once guard.govisibi.ai is live.
+    $content = preg_replace( '#\bhref="https://guard\.govisibi\.ai(?:/[^"]*)?"#', 'href="' . esc_url( home_url( '/contact/#form' ) ) . '"', $content );
     return $content;
 }, 11 );
 
