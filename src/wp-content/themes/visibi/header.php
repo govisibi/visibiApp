@@ -28,8 +28,10 @@ foreach ( $onpage as $link ) {
         break;
     }
 }
-$show_black_friday_menu = ! is_page( array( 'peak-traffic-readiness', 'black-friday-website-readiness' ) );
 $black_friday_now = new DateTimeImmutable( 'now', wp_timezone() );
+// Black Friday is advertised on every page from August to November only
+$black_friday_season = in_array( (int) $black_friday_now->format( 'n' ), array( 8, 9, 10, 11 ), true );
+$show_black_friday_menu = $black_friday_season && ! is_page( array( 'peak-traffic-readiness', 'black-friday-website-readiness' ) );
 $black_friday_year = (int) $black_friday_now->format( 'Y' );
 if ( (int) $black_friday_now->format( 'n' ) === 12 && (int) $black_friday_now->format( 'j' ) > 27 ) { ++$black_friday_year; }
 $black_friday_november = new DateTimeImmutable( $black_friday_year . '-11-01', wp_timezone() );
@@ -39,10 +41,10 @@ $black_friday_days = max( 0, (int) ceil( ( $black_friday_date->getTimestamp() - 
 $black_friday_display = $black_friday_days ? (string) $black_friday_days : 'LIVE';
 $black_friday_href = home_url( '/peak-traffic-readiness/' );
 $announcements = array(
-    array( 'Will your site survive Black Friday? Free peak-readiness audit →', '/peak-traffic-readiness/', '#dc2626' ),
-    array( 'Limited-time offer: 50% off hosting & services — plus an extra 20% with code EXTRA20 →', '/managed-hosting/', '#1d4ed8' ),
     array( 'New: VISIBI Radar — see how ChatGPT & Gemini rank your brand. 7-day free trial →', '/radar/', '#0b1530' ),
+    array( 'Limited-time offer: 50% off hosting & services — plus an extra 20% with code EXTRA20 →', '/managed-hosting/', '#1d4ed8' ),
 );
+if ( $black_friday_season ) { array_unshift( $announcements, array( 'Will your site survive Black Friday? Free peak-readiness audit →', '/peak-traffic-readiness/', '#dc2626' ) ); }
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -57,7 +59,7 @@ $announcements = array(
 <?php wp_body_open(); ?>
 <a class="screen-reader-text" href="#main-content"><?php esc_html_e( 'Skip to content', 'visibi' ); ?></a>
 <div class="visibi-announcement" data-visibi-announcement data-messages="<?php echo esc_attr( wp_json_encode( $announcements ) ); ?>">
-  <div class="visibi-announcement__inner"><a data-announcement-link href="<?php echo esc_url( home_url( $announcements[0][1] ) ); ?>"><?php echo esc_html( $announcements[0][0] ); ?></a><span class="visibi-announcement__dots" aria-label="Announcements"><button type="button" data-announcement-dot="0" aria-label="Message 1" aria-current="true"></button><button type="button" data-announcement-dot="1" aria-label="Message 2"></button><button type="button" data-announcement-dot="2" aria-label="Message 3"></button></span><button class="visibi-announcement__close" type="button" aria-label="Dismiss announcement">×</button></div>
+  <div class="visibi-announcement__inner"><a data-announcement-link href="<?php echo esc_url( home_url( $announcements[0][1] ) ); ?>"><?php echo esc_html( $announcements[0][0] ); ?></a><span class="visibi-announcement__dots" aria-label="Announcements"><?php foreach ( array_keys( $announcements ) as $n ) : ?><button type="button" data-announcement-dot="<?php echo (int) $n; ?>" aria-label="Message <?php echo (int) $n + 1; ?>"<?php echo $n ? '' : ' aria-current="true"'; ?>></button><?php endforeach; ?></span><button class="visibi-announcement__close" type="button" aria-label="Dismiss announcement">×</button></div>
 </div>
 <header class="site-header">
   <div class="site-header__inner">

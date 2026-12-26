@@ -193,7 +193,7 @@ add_shortcode( 'visibi_trial', function ( $atts ) {
         return $days ? esc_html( "Yes. The trial comes with $names. You enter a card, and nothing is charged for $days days. Each of your campaigns is checked once during the trial. If you do not cancel, the package starts and is billed monthly." )
             : 'There is no free trial at the moment. You can cancel at any time.';
     }
-    if ( isset( $atts['tools'] ) ) { return $days ? esc_html( "Yes. Radar has a $days-day free trial on $names, and Guard has a 7-day free trial." ) : 'Guard has a 7-day free trial.'; }
+    if ( isset( $atts['tools'] ) ) { return $days ? esc_html( "Yes. Radar has a $days-day free trial on $names." ) : 'There is no free trial at the moment.'; }
     return esc_html( visibi_trial_text() );
 } );
 add_shortcode( 'visibi_from', function ( $atts ) {
@@ -240,7 +240,6 @@ add_filter( 'get_the_excerpt', function ( $text, $post = null ) {
 }, 20, 2 );
 
 // The menu, the bar at the top and some articles name the length of Radar's trial in a sentence of their own.
-// Guard's trial, on the same pages, is not touched.
 function visibi_trial_days_in_page( $html ) {
     $with = visibi_with_trial();
     $days = $with ? $with[0]['trial_days'] . '-day' : '';
