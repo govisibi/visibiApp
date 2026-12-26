@@ -58,7 +58,7 @@ if ( $black_friday_season ) { array_unshift( $announcements, array( 'Will your s
 <!-- End Google Tag Manager (noscript) -->
 <?php wp_body_open(); ?>
 <a class="screen-reader-text" href="#main-content"><?php esc_html_e( 'Skip to content', 'visibi' ); ?></a>
-<div class="visibi-announcement" data-visibi-announcement data-messages="<?php echo esc_attr( wp_json_encode( $announcements ) ); ?>">
+<div class="visibi-announcement" style="background:<?php echo esc_attr( $announcements[0][2] ); ?>" data-visibi-announcement data-messages="<?php echo esc_attr( wp_json_encode( $announcements ) ); ?>">
   <div class="visibi-announcement__inner"><a data-announcement-link href="<?php echo esc_url( home_url( $announcements[0][1] ) ); ?>"><?php echo esc_html( $announcements[0][0] ); ?></a><span class="visibi-announcement__dots" aria-label="Announcements"><?php foreach ( array_keys( $announcements ) as $n ) : ?><button type="button" data-announcement-dot="<?php echo (int) $n; ?>" aria-label="Message <?php echo (int) $n + 1; ?>"<?php echo $n ? '' : ' aria-current="true"'; ?>></button><?php endforeach; ?></span><button class="visibi-announcement__close" type="button" aria-label="Dismiss announcement">×</button></div>
 </div>
 <header class="site-header">
