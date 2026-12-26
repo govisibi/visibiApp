@@ -91,14 +91,15 @@ $pages = array(
     ),
     'tools' => array(
         array( '£12.99', '[visibi_from offer=1]' ),
+        array( 'Action Plan with content briefs', 'Action Plan, SEO audit and article checks' ),
         array( 'Yes — both tools include a 7-day free trial.', '[visibi_trial tools=1]' ),
     ),
     'terms' => array(
         array( 'Last updated: 19 December 2026', $today ),
         array( 'The package sets how many trackers you can have.', 'The package sets how many campaigns you can have and how much of the other tools you can use. If you have a package that we no longer sell, you keep its price and what it includes.' ),
         $between( '<div style="overflow-x:auto;margin:6px 0 16px 0;">', '</table></div>', '[visibi_packages_table]' ),
-        array( 'Every package includes the following for each tracker:', 'Every package includes the following for each campaign:' ),
-        array( 'up to 20 questions, which', 'up to [visibi_questions] questions, which' ),
+        array( 'Every package includes the following for each tracker:', 'Every package includes the following:' ),
+        array( 'up to 20 questions, which', 'for each campaign, up to [visibi_questions] questions, which' ),
         array( 'a check of those questions every two weeks on ChatGPT (OpenAI), Claude (Anthropic) and Gemini (Google), up to three checks in a calendar month', 'a check of those questions [visibi_often] on ChatGPT (OpenAI), Claude (Anthropic) and Gemini (Google)' ),
         $list( 'an Action Plan: pages we suggest you create, written as briefs, and places we suggest you seek to be named', array(
             'where the table shows it, an SEO audit of your websites: we crawl each one once a month, and you can start up to the number of further crawls shown for your package',
