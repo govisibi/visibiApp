@@ -339,7 +339,7 @@
     "href": "https://app.govisibi.ai/signup",
     "label": "Free trial →",
     "title": "VISIBI Radar — AI visibility tracker",
-    "sub": "7-day free trial · From £29/mo"
+    "sub": "{{ radarFrom }}"
   },
   "react-development": {
     "href": "#quote",

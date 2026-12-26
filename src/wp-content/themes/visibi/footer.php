@@ -34,6 +34,7 @@ if ( $mobile_cta ) :
     $mobile_cta_title = $mobile_cta['title'] ?? '';
     if ( str_contains( $mobile_cta_title, '{{' ) ) { $mobile_cta_title = get_the_title(); }
     $mobile_cta_sub = $mobile_cta['sub'] ?? '';
+    if ( $mobile_cta_sub === '{{ radarFrom }}' ) { $mobile_cta_sub = visibi_from_line(); }
     if ( str_contains( $mobile_cta_sub, '{{' ) ) { $mobile_cta_sub = 'Speak to a VISIBI specialist'; }
     $mobile_cta_label = $mobile_cta['label'] ?? 'Free audit →';
     if ( str_contains( $mobile_cta_label, '{{' ) ) { $mobile_cta_label = 'Free audit →'; }

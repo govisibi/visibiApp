@@ -21,3 +21,10 @@ automatically. Back up the local database and uploads before refreshing them.
 
 Both sites allow all crawlers in `robots.txt`; the tracked file lists the live
 Yoast XML sitemap. WordPress and Yoast provide page-level indexing directives.
+
+## Radar's packages and prices
+
+No price, limit or trial length of Radar is typed into a page. Pages hold shortcodes such as `[visibi_packages]`, and
+[`visibi-packages.php`](src/wp-content/mu-plugins/visibi-packages.php) fills them in from Radar's admin page, where they are
+changed. A change shows here within ten minutes. If Radar does not answer, the last prices it gave stay.
+`VISIBI_RADAR_API` points a test copy at another Radar.
