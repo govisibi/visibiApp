@@ -13,7 +13,7 @@
         <div class="site-footer__region"><span>Serving clients in</span><span>UK · UAE</span><span>Qatar · Saudi Arabia · Turkey</span><span>USA · Canada · Brazil</span><span>Denmark · France · Germany · Ireland · Italy · Netherlands · Spain</span><span>Australia · India · Singapore</span></div>
         <div class="site-footer__social"><a href="https://www.linkedin.com/company/visibi-ai/" rel="noopener" target="_blank" aria-label="LinkedIn">in</a><a href="https://x.com/VisibiAI" rel="noopener" target="_blank" aria-label="X">𝕏</a></div>
         <a class="site-footer__tools" href="<?php echo esc_url( home_url( '/tools/' ) ); ?>"><span>VISIBI TOOLS</span><strong>Radar &amp; Guard →</strong></a>
-        <div class="site-footer__logins"><a href="https://radar.govisibi.ai/login">Radar login</a><span>·</span><a href="https://guard.govisibi.ai/login">Guard login</a><span>·</span><a href="https://www.linkedin.com/company/visibi-ai">LinkedIn</a><span>·</span><a href="https://x.com/VisibiAI">X</a></div>
+        <div class="site-footer__logins"><a href="https://app.govisibi.ai/login">Radar login</a><span>·</span><a href="<?php echo esc_url( home_url( '/tools/' ) ); ?>">Guard login</a><span>·</span><a href="https://www.linkedin.com/company/visibi-ai">LinkedIn</a><span>·</span><a href="https://x.com/VisibiAI">X</a></div>
       </div>
       <nav class="site-footer__links" aria-label="Footer navigation"><?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'fallback_cb' => 'visibi_menu_fallback', 'depth' => 2 ) ); ?></nav>
     </div>

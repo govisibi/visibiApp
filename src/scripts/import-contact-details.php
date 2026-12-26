@@ -28,8 +28,9 @@ if ( $has_phone && $has_address ) {
     exit( 0 );
 }
 if ( $has_phone || $has_address ) {
-    fwrite( STDERR, "Contact details are partially present; leaving the page unchanged\n" );
-    exit( 1 );
+    // Edited in WordPress since the import. Exiting non-zero here would stop the container from starting.
+    echo "Contact details edited in WordPress; leaving the page unchanged\n";
+    exit( 0 );
 }
 
 $needle = '<span style="font-weight: 600;">hello@govisibi.ai</span></div>';
