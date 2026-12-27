@@ -24,30 +24,20 @@ add_action( 'init', function () {
     remove_action( 'wp_print_styles', 'print_emoji_styles' );
 } );
 
-/** Serve responsive WebP versions of the approved team photos in the imported About layout. */
+/** The team's photos are large PNG files: show small WebP copies. A new photo needs new copies in assets/team-photos. */
 add_filter( 'the_content', function ( $content ) {
-    if ( ! is_main_query() || ! is_page( 'about' ) || ! str_contains( $content, 'team-group-2026' ) ) { return $content; }
+    if ( ! is_main_query() || ! is_page( array( 'about', 'ecommerce-development' ) ) ) { return $content; }
     return preg_replace_callback( '~<img\b[^>]*\balt="([^"]+)"[^>]*>~i', function ( $matches ) {
-        $alt = html_entity_decode( $matches[1], ENT_QUOTES, 'UTF-8' );
-        $slug = 'The VISIBI team together' === $alt ? 'team-group-2026' : sanitize_title( $alt );
-        if ( ! str_contains( $matches[0], '/' . $slug ) || str_contains( $matches[0], ' srcset=' ) ) { return $matches[0]; }
-        $files = glob( __DIR__ . '/assets/team-webp/' . $slug . '-*.webp' );
+        $slug = sanitize_title( explode( ',', html_entity_decode( $matches[1], ENT_QUOTES, 'UTF-8' ) )[0] );     // "Name, job"
         $sources = array();
-        foreach ( $files as $file ) {
-            if ( preg_match( '/-(\d+)\.webp$/', $file, $width ) ) {
-                $sources[ (int) $width[1] ] = get_template_directory_uri() . '/assets/team-webp/' . basename( $file );
-            }
+        foreach ( array( 320, 640 ) as $width ) {
+            $file = '/assets/team-photos/' . $slug . '-' . $width . '.webp';
+            if ( is_readable( __DIR__ . $file ) ) { $sources[] = esc_url( get_template_directory_uri() . $file . '?v=' . substr( md5_file( __DIR__ . $file ), 0, 8 ) ) . ' ' . $width . 'w'; }
         }
-        ksort( $sources, SORT_NUMERIC );
         if ( ! $sources ) { return $matches[0]; }
-        $sizes = 'team-group-2026' === $slug ? '(max-width: 600px) calc(100vw - 40px), (max-width: 1180px) 50vw, 572px' : '(max-width: 600px) calc((100vw - 52px) / 2), 240px';
-        $preferred_width = 'team-group-2026' === $slug ? 768 : 320;
-        $src_width = array_key_first( $sources );
-        foreach ( $sources as $width => $url ) { if ( $width >= $preferred_width ) { $src_width = $width; break; } }
-        $image = preg_replace( '~\bsrc="[^"]+"~', 'src="' . esc_url( $sources[ $src_width ] ) . '"', $matches[0], 1 );
-        $srcset = array();
-        foreach ( $sources as $width => $url ) { $srcset[] = esc_url( $url ) . ' ' . $width . 'w'; }
-        return preg_replace( '~\s*/?>$~', ' srcset="' . esc_attr( implode( ', ', $srcset ) ) . '" sizes="' . esc_attr( $sizes ) . '">', $image );
+        $image = preg_replace( '~\s(?:srcset|sizes)="[^"]*"~', '', $matches[0] );
+        $image = preg_replace( '~\bsrc="[^"]*"~', 'src="' . strtok( $sources[0], ' ' ) . '"', $image, 1 );
+        return preg_replace( '~\s*/?>$~', ' srcset="' . implode( ', ', $sources ) . '" sizes="(max-width: 600px) calc(100vw - 40px), 300px">', $image );
     }, $content );
 }, 20 );
 

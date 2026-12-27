@@ -3,11 +3,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const $$ = s => [...document.querySelectorAll(s)];
   if (!$('[data-peak-countdown]')) return;
   const money = n => '£' + Math.round(n).toLocaleString('en-GB');
+  // Black Friday is the day after the fourth Thursday of November. Once Boxing Day is over, count to next year's.
+  const now = new Date();
+  const year = now.getUTCFullYear() + (now >= Date.UTC(now.getUTCFullYear(), 11, 27) ? 1 : 0);
+  const blackFriday = Date.UTC(year, 10, 23 + (11 - new Date(Date.UTC(year, 10, 1)).getUTCDay()) % 7);
   const clock = () => {
-    let t = Math.max(0, Date.parse('2026-11-27T00:00:00Z') - Date.now());
+    let t = Math.max(0, blackFriday - Date.now());
     const parts = {days: Math.floor(t / 864e5), hours: Math.floor(t / 36e5) % 24, mins: Math.floor(t / 6e4) % 60, secs: Math.floor(t / 1e3) % 60};
     Object.entries(parts).forEach(([k, v]) => { const e = $(`[data-peak-countdown="${k}"]`); if (e) e.textContent = String(v).padStart(2, '0'); });
-    const f = Date.parse('2026-11-02T00:00:00Z'), s = Date.parse('2026-09-01T00:00:00Z');
+    const f = blackFriday - 25 * 864e5, s = Date.UTC(year, 8, 1);
     const days = Math.max(0, Math.ceil((f - Date.now()) / 864e5));
     $('[data-peak-freeze-left]').textContent = days ? `${days} days left` : 'Code freeze reached';
     $('[data-peak-freeze-progress]').style.width = `${Math.max(0, Math.min(100, (Date.now() - s) / (f - s) * 100))}%`;

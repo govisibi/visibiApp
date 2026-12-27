@@ -15,6 +15,7 @@ COPY src/scripts/import-about-page.php /opt/visibi/import-about-page.php
 COPY src/content/about.html /opt/visibi/about-content.html
 COPY src/scripts/sync-launch-wording.php /opt/visibi/sync-launch-wording.php
 COPY src/scripts/update-package-wording.php /opt/visibi/update-package-wording.php
+COPY src/scripts/update-january-content.php /opt/visibi/update-january-content.php
 COPY src/scripts/restore-exact-page-html.php /opt/visibi/restore-exact-page-html.php
 COPY src/deploy/site-config.php /opt/visibi/site-config.php
 COPY src/deploy/.htaccess /opt/visibi/site.htaccess

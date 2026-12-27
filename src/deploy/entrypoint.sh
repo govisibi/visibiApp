@@ -2,7 +2,7 @@
 set -eu
 
 a2dismod -f mpm_event mpm_worker >/dev/null
-a2enmod mpm_prefork >/dev/null
+a2enmod mpm_prefork headers >/dev/null
 
 mkdir -p /var/www/html/wp-content/themes /var/www/html/wp-content/mu-plugins
 mkdir -p /var/www/html/wp-content/themes/visibi
@@ -44,6 +44,7 @@ if [ -n "${WORDPRESS_DB_HOST:-}${WORDPRESS_DB_HOST_FILE:-}" ]; then
       su -s /bin/sh www-data -c 'php /opt/visibi/sync-launch-wording.php'
       su -s /bin/sh www-data -c 'php /opt/visibi/restore-exact-page-html.php'
       su -s /bin/sh www-data -c 'php /opt/visibi/update-package-wording.php' || echo 'Package wording was not updated'
+      su -s /bin/sh www-data -c 'php /opt/visibi/update-january-content.php' || echo 'January content was not updated'
       ;;
   esac
 fi

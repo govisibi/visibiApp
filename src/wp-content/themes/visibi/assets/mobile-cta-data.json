@@ -199,9 +199,9 @@
   },
   "guard": {
     "href": "/contact/#form",
-    "label": "Free trial →",
+    "label": "Ask about Guard →",
     "title": "VISIBI Guard — store health monitor",
-    "sub": "7-day free trial · From £49/mo"
+    "sub": "Opening soon"
   },
   "home": {
     "href": "#audit",
@@ -398,8 +398,8 @@
   "tools": {
     "href": "#tools",
     "label": "Free trial →",
-    "title": "VISIBI Radar & Guard",
-    "sub": "7-day free trial · 50% off"
+    "title": "VISIBI tools",
+    "sub": "Radar, Guard and Betterfound"
   },
   "tracking-and-analytics-setup": {
     "href": "#audit",
