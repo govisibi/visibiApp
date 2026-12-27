@@ -151,7 +151,7 @@ add_shortcode( 'visibi_packages', function () {
         foreach ( array_merge( visibi_covers( $p ), array( 'Who AI recommends, and why', 'Action Plan with writer’s briefs', 'Outreach instructions, site by site', 'Results over time' ) ) as $line ) :
             ?><li><span aria-hidden="true">✓</span><?php echo esc_html( $line ); ?></li><?php
         endforeach; ?></ul></div><?php
-    endforeach; ?></div><div class="vp-more"><p style="margin:0"><strong>Need more than <?php echo esc_html( visibi_count( $most, 'campaign' ) ); ?>?</strong> <span>Tell us how many brands you look after.</span></p><a href="mailto:hello@govisibi.ai?subject=<?php echo esc_attr( rawurlencode( 'More than ' . visibi_count( $most, 'campaign' ) ) ); ?>">Talk to us →</a></div><p style="margin-top:20px;font-size:15px"><?php echo esc_html( trim( visibi_trial_text() . ' Monthly, no contract.' ) ); ?> <a href="<?php echo esc_url( VISIBI_SIGN_UP ); ?>">Compare the packages in full</a>.</p><?php
+    endforeach; ?></div><div class="vp-more"><p style="margin:0"><strong>Enterprise</strong> <span>More than <?php echo esc_html( visibi_count( $most, 'campaign' ) ); ?>, or a backlink checker (ready within one week of your order).</span></p><a href="mailto:hello@govisibi.ai?subject=<?php echo esc_attr( rawurlencode( 'Enterprise: ask for a price' ) ); ?>">Ask for a price →</a></div><p style="margin-top:20px;font-size:15px"><?php echo esc_html( trim( visibi_trial_text() . ' Monthly, no contract.' ) ); ?> <a href="<?php echo esc_url( VISIBI_SIGN_UP ); ?>">Compare the packages in full</a>.</p><?php
     return ob_get_clean();
 } );
 function visibi_months( $n ) {
