@@ -94,10 +94,23 @@ function visibi_menu_fallback() {
     echo '</ul>';
 }
 
-/** A page that is taken offline leaves the menus by itself. */
+/** A page that is taken offline leaves the menus by itself, and the menus repeat no claim that is off the pages. */
 add_filter( 'wp_get_nav_menu_items', function ( $items ) {
     if ( is_admin() ) { return $items; }
-    return array_values( array_filter( $items, function ( $item ) { return 'post_type' !== $item->type || 'publish' === get_post_status( (int) $item->object_id ); } ) );
+    static $offline = null;
+    if ( null === $offline ) { $offline = array_filter( wp_list_pluck( get_posts( array( 'post_type' => 'page', 'post_status' => 'draft', 'numberposts' => -1 ) ), 'post_name' ) ); }
+    $items = array_filter( $items, function ( $item ) use ( $offline ) {
+        if ( 'post_type' === $item->type ) { return 'publish' === get_post_status( (int) $item->object_id ); }
+        // a link that was typed in: gone when it leads to a page of ours that is offline
+        return ! str_starts_with( $item->url, '/' ) && ! str_starts_with( $item->url, home_url( '/' ) )
+            || ! in_array( trim( (string) wp_parse_url( $item->url, PHP_URL_PATH ), '/' ), $offline, true );
+    } );
+    foreach ( $items as $item ) {
+        foreach ( array( 'description', 'attr_title' ) as $field ) {
+            $item->$field = str_replace( array( 'Certified ', 'Store health monitor · 7-day trial' ), array( 'Senior ', 'Store health monitor · opening soon' ), (string) $item->$field );
+        }
+    }
+    return array_values( $items );
 } );
 
 function visibi_menu_items( $location ) {
@@ -116,7 +129,7 @@ function visibi_service_promo( $category ) {
         'Hosting' => array( 'FREE MIGRATION', 'Faster hosting for less.', 'We move your website for you, on every plan.', 'Compare hosting plans', '/managed-hosting/' ),
         'Security' => array( 'HACKED RIGHT NOW?', 'Emergency cleanup, started within 4 hours.', 'Skimmers, spam, redirects and blocklist warnings removed.', 'Get emergency help', '/malware-removal/#audit' ),
         'Consulting' => array( 'FREE 45-MIN CALL', 'Talk to a senior consultant.', 'Honest advice on AI, software, ecommerce or cloud.', 'Book a free call', '/contact/#form' ),
-        'Support' => array( 'FREE HEALTH CHECK', 'A developer on call.', 'Patches, backups, monitoring and fixes.', 'Get a free health check', '/website-support-and-maintenance/#audit' ),
+        'Support' => array( 'FREE HEALTH CHECK', 'A developer who knows your website.', 'Patches, backups, monitoring and fixes.', 'Get a free health check', '/website-support-and-maintenance/#audit' ),
     );
     return isset( $promos[ $category ] ) ? $promos[ $category ] : $promos['AI'];
 }
