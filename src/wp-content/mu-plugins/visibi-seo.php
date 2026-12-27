@@ -50,6 +50,15 @@ foreach ( array( 'wpseo_metadesc', 'wpseo_opengraph_desc' ) as $visibi_hook ) {
     add_filter( $visibi_hook, function ( $text ) { return is_category() && ! $text ? visibi_topic_text() : $text; } );
 }
 
+// The website's own search and llms.txt say the same about a page as Google does, not an older summary
+add_filter( 'get_the_excerpt', function ( $text, $post = null ) {
+    $description = $post && 'page' === $post->post_type ? trim( (string) get_post_meta( $post->ID, '_yoast_wpseo_metadesc', true ) ) : '';
+    return $description && ! str_contains( $description, '%%' ) ? $description : $text;
+}, 10, 2 );
+add_filter( 'wpseo_llmstxt_link_description', function ( $text, $id = 0, $type = '' ) {
+    return 'page' === $type ? html_entity_decode( wp_strip_all_tags( get_the_excerpt( (int) $id ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : $text;
+}, 10, 3 );
+
 // Pages that say nothing to a visitor from Google: out of the index and out of the sitemap
 add_filter( 'wpseo_robots', function ( $robots ) { return is_author() || is_category( 'uncategorized' ) ? 'noindex, follow' : $robots; } );
 add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
