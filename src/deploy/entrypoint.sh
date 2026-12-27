@@ -44,6 +44,7 @@ if [ -n "${WORDPRESS_DB_HOST:-}${WORDPRESS_DB_HOST_FILE:-}" ]; then
       su -s /bin/sh www-data -c 'php /opt/visibi/update-january-content.php' || echo 'January content was not updated'
       su -s /bin/sh www-data -c 'php /opt/visibi/remove-unreal-claims.php' || echo 'Unreal claims were not removed'
       su -s /bin/sh www-data -c 'php /opt/visibi/remove-rebuild-claim.php' || echo 'Rebuild claim was not removed'
+      su -s /bin/sh www-data -c 'php /opt/visibi/remove-unconfirmed-claims.php' || echo 'Unconfirmed claims were not removed'
       ;;
   esac
 fi

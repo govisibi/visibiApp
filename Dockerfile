@@ -15,6 +15,8 @@ COPY src/scripts/update-package-wording.php /opt/visibi/update-package-wording.p
 COPY src/scripts/update-january-content.php /opt/visibi/update-january-content.php
 COPY src/scripts/remove-unreal-claims.php /opt/visibi/remove-unreal-claims.php
 COPY src/scripts/remove-rebuild-claim.php /opt/visibi/remove-rebuild-claim.php
+COPY src/scripts/remove-unconfirmed-claims.php /opt/visibi/remove-unconfirmed-claims.php
+COPY src/content/about-experience.html /opt/visibi/about-experience.html
 COPY src/scripts/restore-exact-page-html.php /opt/visibi/restore-exact-page-html.php
 COPY src/deploy/site-config.php /opt/visibi/site-config.php
 COPY src/deploy/.htaccess /opt/visibi/site.htaccess
