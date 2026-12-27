@@ -56,14 +56,14 @@ add_action( 'wp_enqueue_scripts', function () {
         $page_content = (string) get_post_field( 'post_content', get_queried_object_id() );
         $service_data = json_decode( (string) file_get_contents( __DIR__ . '/assets/service-interactions-data.json' ), true );
         if ( isset( $service_data[ get_post_field( 'post_name', get_queried_object_id() ) ] ) ) {
-            wp_enqueue_script( 'visibi-service-interactions', get_template_directory_uri() . '/assets/service-interactions.js', array( 'visibi-site' ), wp_get_theme()->get( 'Version' ), true );
+            wp_enqueue_script( 'visibi-service-interactions', get_template_directory_uri() . '/assets/service-interactions.js', array( 'visibi-site' ), filemtime( __DIR__ . '/assets/service-interactions.js' ), true );
         }
         if ( str_contains( $page_content, 'Simulate Black Friday spike' ) || str_contains( $page_content, 'STORE AUDIT' ) || ( str_contains( $page_content, 'How big?' ) && str_contains( $page_content, 'Dedicated dev' ) ) ) {
-            wp_enqueue_script( 'visibi-hero-demos', get_template_directory_uri() . '/assets/hero-demos.js', array( 'visibi-site' ), wp_get_theme()->get( 'Version' ), true );
+            wp_enqueue_script( 'visibi-hero-demos', get_template_directory_uri() . '/assets/hero-demos.js', array( 'visibi-site' ), filemtime( __DIR__ . '/assets/hero-demos.js' ), true );
         }
     }
     if ( is_page( 'ai-agents' ) ) {
-        wp_enqueue_script( 'visibi-ai-agents', get_template_directory_uri() . '/assets/ai-agents.js', array( 'visibi-site' ), wp_get_theme()->get( 'Version' ), true );
+        wp_enqueue_script( 'visibi-ai-agents', get_template_directory_uri() . '/assets/ai-agents.js', array( 'visibi-site' ), filemtime( __DIR__ . '/assets/ai-agents.js' ), true );
     }
     if ( is_page( 'peak-traffic-readiness' ) ) {
         wp_enqueue_style( 'visibi-peak', get_template_directory_uri() . '/assets/peak.css', array( 'visibi-style' ), filemtime( __DIR__ . '/assets/peak.css' ) );
@@ -80,8 +80,8 @@ add_action( 'wp_enqueue_scripts', function () {
         wp_enqueue_script( 'visibi-form-choices', get_template_directory_uri() . '/assets/form-choices.js', array( 'visibi-site' ), filemtime( __DIR__ . '/assets/form-choices.js' ), true );
     }
     if ( is_front_page() ) {
-        wp_enqueue_script( 'visibi-dodge', get_template_directory_uri() . '/assets/dodge-game.js', array(), wp_get_theme()->get( 'Version' ), true );
-        wp_enqueue_script( 'visibi-home-logos', get_template_directory_uri() . '/assets/home-logos.js', array(), wp_get_theme()->get( 'Version' ), true );
+        wp_enqueue_script( 'visibi-dodge', get_template_directory_uri() . '/assets/dodge-game.js', array(), filemtime( __DIR__ . '/assets/dodge-game.js' ), true );
+        wp_enqueue_script( 'visibi-home-logos', get_template_directory_uri() . '/assets/home-logos.js', array(), filemtime( __DIR__ . '/assets/home-logos.js' ), true );
     }
     wp_add_inline_script( 'visibi-site', 'window.visibiSite=' . wp_json_encode( array( 'base' => home_url( '/' ), 'theme' => get_template_directory_uri() ) ) . ';', 'before' );
 } );
@@ -93,6 +93,12 @@ function visibi_menu_fallback() {
     }
     echo '</ul>';
 }
+
+/** A page that is taken offline leaves the menus by itself. */
+add_filter( 'wp_get_nav_menu_items', function ( $items ) {
+    if ( is_admin() ) { return $items; }
+    return array_values( array_filter( $items, function ( $item ) { return 'post_type' !== $item->type || 'publish' === get_post_status( (int) $item->object_id ); } ) );
+} );
 
 function visibi_menu_items( $location ) {
     $locations = get_nav_menu_locations();
@@ -107,7 +113,7 @@ function visibi_service_promo( $category ) {
         'Development' => array( 'FREE QUOTE', 'Senior developers, fixed prices.', 'New build, takeover or ongoing development.', 'Get a free quote', '/contact/' ),
         'Ecommerce' => array( 'FREE STORE AUDIT', 'Is your store leaking sales?', 'Speed, UX and platform review by a certified developer.', 'Get a free store audit', '/ecommerce-development/#start' ),
         'Cloud' => array( 'FREE · 48H', 'What could you save on cloud?', 'Free savings estimate for AWS, Azure, Google Cloud or Oracle.', 'Get a free savings estimate', '/cloud-cost-optimisation/#audit' ),
-        'Hosting' => array( '50% OFF + EXTRA20', 'Faster hosting for less.', 'Free migration on every plan.', 'Compare hosting plans', '/managed-hosting/' ),
+        'Hosting' => array( 'FREE MIGRATION', 'Faster hosting for less.', 'We move your website for you, on every plan.', 'Compare hosting plans', '/managed-hosting/' ),
         'Security' => array( 'HACKED RIGHT NOW?', 'Emergency cleanup, started within 4 hours.', 'Skimmers, spam, redirects and blocklist warnings removed.', 'Get emergency help', '/malware-removal/#audit' ),
         'Consulting' => array( 'FREE 45-MIN CALL', 'Talk to a senior consultant.', 'Honest advice on AI, software, ecommerce or cloud.', 'Book a free call', '/contact/#form' ),
         'Support' => array( 'FREE HEALTH CHECK', 'A developer on call.', 'Patches, backups, monitoring and fixes.', 'Get a free health check', '/website-support-and-maintenance/#audit' ),

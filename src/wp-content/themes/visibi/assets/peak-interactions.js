@@ -53,31 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ranges.forEach(r => r.addEventListener('input', render)); render();
   }
 
-  let promoInput = $('[data-peak-promo-input]');
-  const promoButton = $('[data-peak-promo-apply]');
-  // WordPress can remove input elements from page HTML. Restore this control before binding the other interactions.
-  if (promoButton && !promoInput) {
-    promoInput = document.createElement('input');
-    promoInput.type = 'text';
-    promoInput.placeholder = 'Promo code';
-    promoInput.setAttribute('data-peak-promo-input', '1');
-    promoInput.style.cssText = 'border:0;outline:none;padding:8px 12px;font-size:13px;width:150px;min-width:0;background:transparent;text-transform:uppercase';
-    promoButton.before(promoInput);
-  }
-  let applied = false;
-  const showPromo = () => {
-    $$('[data-peak-price]').forEach((e, i) => e.textContent = money([895,2695,1795][i] * (applied ? .8 : 1)));
-    $('[data-peak-promo-text]').textContent = applied ? 'EXTRA20 applied — 60% off' : 'Peak season offer — plus an extra 20% off with code EXTRA20';
-    promoButton.textContent = applied ? 'Remove' : 'Apply'; promoInput.setAttribute('aria-invalid', 'false');
-  };
-  if (promoButton && promoInput) promoButton.addEventListener('click', () => {
-    if (applied) { applied = false; promoInput.value = ''; }
-    else if (promoInput.value.trim().toUpperCase() === 'EXTRA20') applied = true;
-    else { promoInput.setAttribute('aria-invalid','true'); promoInput.focus(); return; }
-    showPromo();
-  });
-  if (promoInput && promoButton) promoInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); promoButton.click(); } });
-
   $$('[data-peak-faq]').forEach(b => b.addEventListener('click', () => {
     const wasOpen = b.getAttribute('aria-expanded') === 'true';
     $$('[data-peak-faq]').forEach(item => { item.setAttribute('aria-expanded','false'); const answer = document.getElementById(item.getAttribute('aria-controls')); if (answer) answer.hidden = true; item.lastElementChild.textContent = '+'; });

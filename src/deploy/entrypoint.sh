@@ -33,9 +33,6 @@ chown www-data:www-data /var/www/html/wp-config.php /var/www/html/.htaccess /var
 if [ -n "${WORDPRESS_DB_HOST:-}${WORDPRESS_DB_HOST_FILE:-}" ]; then
   su -s /bin/sh www-data -c 'php /opt/visibi/import-team-photos.php'
   su -s /bin/sh www-data -c 'php /opt/visibi/import-site-media.php'
-  su -s /bin/sh www-data -c 'php /opt/visibi/import-success-stories-images.php'
-  su -s /bin/sh www-data -c 'php /opt/visibi/import-service-media.php'
-  su -s /bin/sh www-data -c 'php /opt/visibi/import-ecommerce-team.php'
   su -s /bin/sh www-data -c 'php /opt/visibi/import-contact-details.php'
   case "${VISIBI_SITE_URL:-https://govisibi.ai}" in
     https://govisibi.ai|https://govisibi.ai/)
@@ -45,6 +42,7 @@ if [ -n "${WORDPRESS_DB_HOST:-}${WORDPRESS_DB_HOST_FILE:-}" ]; then
       su -s /bin/sh www-data -c 'php /opt/visibi/restore-exact-page-html.php'
       su -s /bin/sh www-data -c 'php /opt/visibi/update-package-wording.php' || echo 'Package wording was not updated'
       su -s /bin/sh www-data -c 'php /opt/visibi/update-january-content.php' || echo 'January content was not updated'
+      su -s /bin/sh www-data -c 'php /opt/visibi/remove-unreal-claims.php' || echo 'Unreal claims were not removed'
       ;;
   esac
 fi
