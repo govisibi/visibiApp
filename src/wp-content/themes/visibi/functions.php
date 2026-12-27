@@ -111,7 +111,7 @@ function visibi_service_promo( $category ) {
         'AI' => array( 'FREE · 24H', 'How does AI see your brand?', 'See if ChatGPT, Gemini and Perplexity recommend you.', 'Free AI visibility audit', '/geo/' ),
         'Marketing' => array( 'FREE AUDIT', 'Find the revenue you are missing.', 'SEO, ads and tracking reviewed by a specialist.', 'Get a free marketing audit', '/marketing-and-seo/#audit' ),
         'Development' => array( 'FREE QUOTE', 'Senior developers, fixed prices.', 'New build, takeover or ongoing development.', 'Get a free quote', '/contact/' ),
-        'Ecommerce' => array( 'FREE STORE AUDIT', 'Is your store leaking sales?', 'Speed, UX and platform review by a certified developer.', 'Get a free store audit', '/ecommerce-development/#start' ),
+        'Ecommerce' => array( 'FREE STORE AUDIT', 'Is your store leaking sales?', 'Speed, UX and platform review by a senior developer.', 'Get a free store audit', '/ecommerce-development/#start' ),
         'Cloud' => array( 'FREE · 48H', 'What could you save on cloud?', 'Free savings estimate for AWS, Azure, Google Cloud or Oracle.', 'Get a free savings estimate', '/cloud-cost-optimisation/#audit' ),
         'Hosting' => array( 'FREE MIGRATION', 'Faster hosting for less.', 'We move your website for you, on every plan.', 'Compare hosting plans', '/managed-hosting/' ),
         'Security' => array( 'HACKED RIGHT NOW?', 'Emergency cleanup, started within 4 hours.', 'Skimmers, spam, redirects and blocklist warnings removed.', 'Get emergency help', '/malware-removal/#audit' ),
