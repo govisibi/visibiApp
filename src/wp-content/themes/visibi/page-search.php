@@ -8,7 +8,7 @@ $counts = array( 'all' => 0, 'service' => 0, 'guide' => 0, 'tool' => 0, 'page' =
 foreach ( $found->posts as $result ) {
     if ( 'post' === $result->post_type ) { $type = 'guide'; }
     elseif ( in_array( $result->post_name, array( 'radar', 'guard', 'tools' ), true ) ) { $type = 'tool'; }
-    elseif ( in_array( $result->post_name, array( 'home', 'about', 'contact', 'privacy', 'terms', 'insights', 'search', 'sitemap', 'success-stories' ), true ) ) { $type = 'page'; }
+    elseif ( in_array( $result->post_name, array( 'home', 'about', 'contact', 'privacy', 'terms', 'insights', 'search', 'sitemap' ), true ) ) { $type = 'page'; }
     else { $type = 'service'; }
     $results[] = array( 'post' => $result, 'type' => $type );
     $counts['all']++;

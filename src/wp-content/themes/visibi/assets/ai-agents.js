@@ -2,7 +2,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const hero = document.querySelector('.visibi-content section[data-screen-label="Hero"]');
   const usecases = document.querySelector('#usecases');
-  const packages = document.querySelector('#packages');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scenarios = [
     ['Support', 'SUPPORT TRIAGE', [['RECEIVE', 'New ticket: “Order #48213 hasn’t arrived”'], ['LOOKUP', 'Order found · carrier API: delayed at depot'], ['DECIDE', 'Within policy → offer reship or refund'], ['ACT', 'Reply drafted, reship queued in ERP'], ['ESCALATE', 'Refund > £200 → sent to human for approval']], 'Handled in 38 seconds · 11 min saved'],
@@ -71,27 +70,5 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     tabs.forEach(button => button.addEventListener('click', () => select(button.textContent.trim())));
     if (tabs.length === 6 && cards.length >= 3) select('Marketing');
-  }
-
-  if (packages) {
-    const code = packages.querySelector('input[placeholder="Promo code"]');
-    const apply = code?.nextElementSibling;
-    const banner = packages.children[1]?.querySelector('div:first-child > span:nth-child(2)');
-    const priceNodes = [...packages.querySelectorAll('span')].filter(span => !span.children.length && /^£[\d,]+$/.test(span.textContent.trim()) && span.parentElement?.style.fontSize === '36px');
-    const original = priceNodes.map(span => Number(span.textContent.replace(/[^\d]/g, '')));
-    const feedback = document.createElement('span'); feedback.setAttribute('role', 'status'); feedback.style.cssText = 'font-size:12px;color:#b91c1c'; code?.parentElement?.after(feedback);
-    let applied = false;
-    const render = () => {
-      priceNodes.forEach((span, index) => { span.textContent = '£' + Math.round(original[index] * (applied ? .8 : 1)).toLocaleString('en-GB'); });
-      if (banner) banner.textContent = applied ? 'EXTRA20 applied — 60% off your first term' : 'Limited-time offer — plus an extra 20% off with code EXTRA20';
-      if (apply) apply.textContent = applied ? 'Remove' : 'Apply';
-    };
-    code?.addEventListener('input', () => { code.removeAttribute('aria-invalid'); feedback.textContent = ''; });
-    apply?.addEventListener('click', () => {
-      if (applied) { applied = false; code.value = ''; feedback.textContent = ''; }
-      else if (code.value.trim().toUpperCase() === 'EXTRA20') { applied = true; feedback.textContent = ''; }
-      else { code.setAttribute('aria-invalid', 'true'); feedback.textContent = 'That code is not valid. Try EXTRA20.'; }
-      render();
-    });
   }
 });

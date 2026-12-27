@@ -47,18 +47,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const monthly = [...pricing.querySelectorAll('button')].find(button => button.textContent.trim() === 'Monthly');
   const annual = [...pricing.querySelectorAll('button')].find(button => /^Annual/.test(button.textContent.trim()));
-  const code = pricing.querySelector('input[placeholder="Promo code"]');
-  const apply = code?.nextElementSibling;
   const priceElements = [...pricing.querySelectorAll('span')].filter(span =>
     !span.children.length && /^[£$][\d,]+$/.test(span.textContent.trim()) && span.parentElement?.style.fontSize === '38px');
   const prices = priceElements.map(span => Number(span.textContent.replace(/[^\d]/g, '')));
-  const promoText = [...pricing.querySelectorAll('span')].find(span => span.textContent.trim().startsWith('Limited-time offer'));
-  const feedback = document.createElement('span');
-  feedback.setAttribute('role', 'status');
-  feedback.style.cssText = 'font-size:12px;color:#b91c1c;align-self:center';
-  code?.parentElement?.after(feedback);
   let annualBilling = false;
-  let applied = false;
   const money = amount => '£' + Math.round(amount).toLocaleString('en-GB');
   const renderPricing = () => {
     [monthly, annual].forEach((button, index) => {
@@ -69,22 +61,13 @@ document.addEventListener('DOMContentLoaded', () => {
       button.style.color = active ? '#fff' : '#5a6680';
     });
     priceElements.forEach((element, index) => {
-      const price = prices[index] * (annualBilling ? 0.85 : 1) * (applied ? 0.8 : 1);
+      const price = prices[index] * (annualBilling ? 0.85 : 1);
       element.textContent = money(price);
       const note = element.parentElement?.parentElement?.nextElementSibling;
       if (note) note.textContent = annualBilling ? `per month, billed annually (${money(price * 12)}/yr)` : 'per month, billed monthly';
     });
-    if (promoText) promoText.textContent = applied ? 'EXTRA20 applied — 60% off your first term' : 'Limited-time offer — plus an extra 20% off with code EXTRA20';
-    if (apply) apply.textContent = applied ? 'Remove' : 'Apply';
   };
   monthly?.addEventListener('click', () => { annualBilling = false; renderPricing(); });
   annual?.addEventListener('click', () => { annualBilling = true; renderPricing(); });
-  code?.addEventListener('input', () => { code.removeAttribute('aria-invalid'); feedback.textContent = ''; });
-  apply?.addEventListener('click', () => {
-    if (applied) { applied = false; if (code) code.value = ''; feedback.textContent = ''; }
-    else if (code?.value.trim().toUpperCase() === 'EXTRA20') { applied = true; feedback.textContent = ''; }
-    else { if (code) code.setAttribute('aria-invalid', 'true'); feedback.textContent = 'That code is not valid. Try EXTRA20.'; }
-    renderPricing();
-  });
   renderPricing();
 });

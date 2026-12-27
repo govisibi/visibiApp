@@ -42,7 +42,6 @@ $black_friday_display = $black_friday_days ? (string) $black_friday_days : 'LIVE
 $black_friday_href = home_url( '/peak-traffic-readiness/' );
 $announcements = array(
     array( 'New: VISIBI Radar — see how ChatGPT & Gemini rank your brand. 7-day free trial →', '/radar/', '#0b1530' ),
-    array( 'Limited-time offer: 50% off hosting & services — plus an extra 20% with code EXTRA20 →', '/managed-hosting/', '#1d4ed8' ),
 );
 if ( $black_friday_season ) { array_unshift( $announcements, array( 'Will your site survive Black Friday? Free peak-readiness audit →', '/peak-traffic-readiness/', '#dc2626' ) ); }
 ?><!doctype html>
@@ -59,7 +58,7 @@ if ( $black_friday_season ) { array_unshift( $announcements, array( 'Will your s
 <?php wp_body_open(); ?>
 <a class="screen-reader-text" href="#main-content"><?php esc_html_e( 'Skip to content', 'visibi' ); ?></a>
 <div class="visibi-announcement" style="background:<?php echo esc_attr( $announcements[0][2] ); ?>" data-visibi-announcement data-messages="<?php echo esc_attr( wp_json_encode( $announcements ) ); ?>">
-  <div class="visibi-announcement__inner"><a data-announcement-link href="<?php echo esc_url( home_url( $announcements[0][1] ) ); ?>"><?php echo esc_html( $announcements[0][0] ); ?></a><span class="visibi-announcement__dots" aria-label="Announcements"><?php foreach ( array_keys( $announcements ) as $n ) : ?><button type="button" data-announcement-dot="<?php echo (int) $n; ?>" aria-label="Message <?php echo (int) $n + 1; ?>"<?php echo $n ? '' : ' aria-current="true"'; ?>></button><?php endforeach; ?></span><button class="visibi-announcement__close" type="button" aria-label="Dismiss announcement">×</button></div>
+  <div class="visibi-announcement__inner"><a data-announcement-link href="<?php echo esc_url( home_url( $announcements[0][1] ) ); ?>"><?php echo esc_html( $announcements[0][0] ); ?></a><span class="visibi-announcement__dots" aria-label="Announcements"><?php foreach ( count( $announcements ) > 1 ? array_keys( $announcements ) : array() as $n ) : ?><button type="button" data-announcement-dot="<?php echo (int) $n; ?>" aria-label="Message <?php echo (int) $n + 1; ?>"<?php echo $n ? '' : ' aria-current="true"'; ?>></button><?php endforeach; ?></span><button class="visibi-announcement__close" type="button" aria-label="Dismiss announcement">×</button></div>
 </div>
 <header class="site-header">
   <div class="site-header__inner">

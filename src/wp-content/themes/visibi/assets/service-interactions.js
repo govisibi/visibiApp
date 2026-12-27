@@ -77,15 +77,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (pricing && data.plans?.length) {
     const monthly = [...pricing.querySelectorAll('button')].find(button => button.textContent.trim() === 'Monthly');
     const annual = [...pricing.querySelectorAll('button')].find(button => /^Annual/.test(button.textContent.trim()));
-    const code = pricing.querySelector('input[placeholder="Promo code"]');
-    const apply = code?.nextElementSibling;
-    const promo = pricing.children[1]?.querySelector('div:first-child > span:nth-child(2)');
-    const cards = [...(pricing.children[2]?.children || [])].slice(0, data.plans.length);
-    const feedback = document.createElement('span');
-    feedback.setAttribute('role', 'status');
-    feedback.style.cssText = 'font-size:12px;color:#b91c1c;align-self:center';
-    code?.parentElement?.after(feedback);
-    let annualBilling = false, applied = false;
+    const grid = [...pricing.children].find(child => child.style.display === 'grid');
+    const cards = [...(grid?.children || [])].slice(0, data.plans.length);
+    let annualBilling = false;
     const render = () => {
       [monthly, annual].forEach((button, index) => {
         if (!button) return;
@@ -97,29 +91,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       cards.forEach((card, index) => {
         const plan = data.plans[index];
         const base = Number(plan[2]);
-        const sale = annualBilling && data.annual ? base * .85 : base;
-        const price = applied ? sale * .8 : sale;
-        const block = card.children[1];
-        const regular = block?.children[0]?.firstElementChild;
-        const amount = block?.children[1]?.firstElementChild?.firstElementChild;
-        const note = block?.children[2]?.firstElementChild;
+        const price = annualBilling && data.annual ? base * .85 : base;
+        const figure = [...card.querySelectorAll('span')].find(span => span.style.fontSize === '38px');
+        const amount = figure?.firstElementChild;
+        const note = figure?.parentElement?.nextElementSibling?.firstElementChild;
         const unit = plan[4] || data.unit;
-        if (regular) regular.textContent = money(sale * 2);
         if (amount) amount.textContent = money(price);
-        if (note) note.textContent = (unit === '/mo' && !data.annual ? 'per month, rolling' : data.annual ? (annualBilling ? `per month, billed annually (${money(price * 12)}/yr)` : 'per month, billed monthly') : 'one-off, fixed price') + (applied ? ' · EXTRA20 applied' : '');
+        if (note) note.textContent = (unit === '/mo' && !data.annual ? 'per month, rolling' : data.annual ? (annualBilling ? `per month, billed annually (${money(price * 12)}/yr)` : 'per month, billed monthly') : 'one-off, fixed price');
       });
-      if (promo) promo.textContent = applied ? 'EXTRA20 applied — 60% off your first term' : 'Limited-time offer — plus an extra 20% off with code EXTRA20';
-      if (apply) apply.textContent = applied ? 'Remove' : 'Apply';
     };
     monthly?.addEventListener('click', () => { annualBilling = false; render(); });
     annual?.addEventListener('click', () => { annualBilling = true; render(); });
-    code?.addEventListener('input', () => { code.removeAttribute('aria-invalid'); feedback.textContent = ''; });
-    apply?.addEventListener('click', () => {
-      if (applied) { applied = false; code.value = ''; feedback.textContent = ''; }
-      else if (code.value.trim().toUpperCase() === 'EXTRA20') { applied = true; feedback.textContent = ''; }
-      else { code.setAttribute('aria-invalid', 'true'); feedback.textContent = 'That code is not valid. Try EXTRA20.'; }
-      render();
-    });
     if (cards.length === data.plans.length) render();
   }
 

@@ -389,12 +389,6 @@
     "title": "{{ mobileTitle }}",
     "sub": "Specialist review · Reply in 48h"
   },
-  "success-stories": {
-    "href": "Contact.dc.html",
-    "label": "Free audit →",
-    "title": "Want results like these?",
-    "sub": "Senior specialist · Reply in 48h"
-  },
   "tools": {
     "href": "#tools",
     "label": "Free trial →",
@@ -423,7 +417,7 @@
     "href": "#plans",
     "label": "See plans →",
     "title": "Web hosting from £3.59/mo",
-    "sub": "Code EXTRA20 · 30-day money-back"
+    "sub": "Free migration · 30-day money-back"
   },
   "website-security": {
     "href": "#audit",
@@ -453,7 +447,7 @@
     "href": "#plans",
     "label": "See plans →",
     "title": "Managed WordPress, below WP Engine",
-    "sub": "Free migration · Code EXTRA20"
+    "sub": "Free migration · 30-day money-back"
   },
   "wordpress-security-hardening": {
     "href": "#audit",
